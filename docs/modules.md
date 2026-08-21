@@ -1,6 +1,51 @@
 # Module Guide
 
-Overview of every module shipped in StrykerOSS 6.0 and how to use it.
+Overview of every module shipped in StrykerOSS 6.1-EXT and how to use it.
+New fork modules are marked **EXTENDED** — they live in the drawer section
+*EXTENDED · NO ROOT NEEDED* and run on any device: rooted chroot, rootless
+VM, or no engine at all.
+
+## Net Toolkit *(EXTENDED)*
+
+Root-free network utilities, all pure Java:
+
+- **TCP Port Scanner** — enter host + ports (or use the Top-100 / Web-DB /
+  1-1024 presets). 32 parallel connect probes with banner grabbing; open
+  ports stream into the result pane live. Copy or save the result to
+  `/sdcard/Stryker/netkit-scan-*.txt`.
+- **DNS Lookup** — raw UDP resolver (not the system resolver): pick A / AAAA /
+  MX / TXT / PTR and optionally any resolver IP (default 8.8.8.8).
+- **Whois** — follows the IANA referral chain automatically.
+- **HTTP/TLS Inspector** — GETs a URL showing status, headers and the full
+  redirect chain; for HTTPS also prints certificate subject, issuer and
+  validity window.
+- **Subnet Calculator** — CIDR in (e.g. `10.0.0.5/23`), network/mask/wildcard/
+  broadcast/host-ranges out.
+
+## Payload Lab *(EXTENDED)*
+
+Offline payload generation:
+
+- **Reverse Shell Generator** — LHOST/LPORT + type: `bash`, `bashudp`, `nc`,
+  `ncb`, `python`, `pythonw`, `perl`, `php`, `ruby`, `powershell`, `awk`,
+  `openssl`, `telnet`, `msfvenom`. Copy, share or save to
+  `/sdcard/Stryker/payload-*.txt`.
+- **Encoders & Hashes** — Base64 / URL / Hex encoders, Base64+URL decoders,
+  and one-tap MD5/SHA1/SHA256/SHA512 digests (tap the result to copy).
+- **Wordlist Generator** — mask-based: prefix, suffix, charsets
+  (a-z/A-Z/0-9/symbols), lengths 1–6, capped at 300k entries. Saves to
+  `/sdcard/Stryker/wordlist-*.txt`, ready for the WiFi wordlist picker or Hydra.
+
+## Device Recon *(EXTENDED)*
+
+Host intelligence with two tiers:
+
+- **No root:** device/build fingerprint, ABIs, SELinux state, all network
+  interfaces (MAC/MTU/addresses), ARP table, route table, and listening TCP
+  sockets — read straight from `/proc/net/*`.
+- **Root deep-dive** (when `su` exists): iptables rules, `/proc/mounts`,
+  full `getprop`, third-party package list, raw TCP/UDP socket tables.
+- **Export full report** — timestamped `.txt` into `/sdcard/Stryker/`.
 
 ## Dashboard
 
@@ -81,6 +126,9 @@ DuckyScript-compatible USB HID injection (requires gadget-capable kernel):
 - Pure-Java DuckyScript parser (Hak5 v1 + v3 superset)
 - 7 keyboard layouts: US, GB, DE, FR, ES, IT, RU
 - Live execution log; sample payloads bundled
+- **EXTENDED fork adds** 3 payloads: `win_wifi_key_dump.ducky` (saved Wi-Fi
+  PSK dump), `linux_sysinfo_grab.ducky` and `macos_sysinfo_grab.ducky`
+  (one-screen host recon snapshots)
 
 ## USB Arsenal
 

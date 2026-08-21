@@ -1,0 +1,16 @@
+REM ============================================================
+REM  macOS host reconnaissance snapshot (authorized testing only)
+REM ============================================================
+REM  Opens Spotlight (Cmd+Space), launches Terminal and dumps a
+REM  one-screen host summary: system identity, network interfaces,
+REM  current user and recent logins. Pure enumeration.
+
+DEFAULTDELAY 60
+
+GUI SPACE
+DELAY 600
+STRING Terminal
+DELAY 300
+ENTER
+DELAY 1500
+STRINGLN clear; echo "== STRYKER RECON =="; sw_vers; echo; system_profiler SPHardwareDataType 2>/dev/null | head -n 12; echo; ifconfig | grep -A1 -E "^[a-z]+[0-9]+:" | grep -E "ether|inet "; echo; whoami; last | head -n 5

@@ -1,6 +1,11 @@
 # Installation Guide
 
 > StrykerOSS 6.0 · package `com.zalexdev.stryker` · arm64-v8a
+>
+> **Want the EXTENDED fork features (6.1-EXT)?** This page covers installing the
+> official prebuilt APK. The fork is built from source — see
+> [building.md](building.md). Remember: a self-built fork APK has a different
+> signature, so uninstall the official app first (back up `/sdcard/Stryker`).
 
 ## 1. Verify the APK
 

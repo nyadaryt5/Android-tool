@@ -5,19 +5,26 @@ Upstream project:   https://github.com/zalexdev/strykerapp (archived 2026-02-25)
 Project site:       https://zalexdev.com
 License:            GNU General Public License v3.0 (see LICENSE)
 
-This repository (nyadaryt5/Android-tool) is an independent documentation and
-distribution mirror. It redistributes the OFFICIAL, UNMODIFIED upstream release
-artifact "StrykerOSS-6.0.apk" (versionName 6.0, package com.zalexdev.stryker),
-byte-for-byte as published on the upstream GitHub Releases page.
+This repository (nyadaryt5/Android-tool) is a GPL-3.0 FORK of the upstream
+source ("6.1-EXT", based on upstream 6.0.1) plus a documentation and
+distribution hub:
 
-Verification:
+  * app/, terminal/, NeoLang/, NeoTermBridge/, Xorg/, chrome-tabs/ and the
+    Gradle build files are the upstream source tree, extended with the
+    netkit/, payloadlab/ and recon/ modules and bundled HID payloads
+    described in CHANGELOG.md.
+  * releases/StrykerOSS-6.0.apk is the OFFICIAL, UNMODIFIED upstream release
+    artifact (versionName 6.0, package com.zalexdev.stryker), byte-for-byte as
+    published on the upstream GitHub Releases page.
+
+Verification of the bundled APK:
   SHA-256  d57a4c36d8efb24ba51f4ec4d6459097061dea93a383fef02a2dd89368573752
   Size     20,892,858 bytes
 
-All application code, assets and branding remain the property of their
-respective authors. Documentation in this repository is derived from the
-upstream README and release notes, which are likewise GPL-licensed works of
-the upstream authors.
+All upstream application code, assets and branding remain the property of
+their respective authors. Fork additions are contributed under the same
+GPL-3.0 terms. Documentation is derived from the upstream README and release
+notes, likewise GPL-licensed works of the upstream authors.
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by

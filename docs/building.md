@@ -71,3 +71,8 @@ apksigner verify --print-certs app/build/outputs/apk/debug/app-debug.apk
   (GitHub Actions: `actions/setup-java@v4` + `android-actions/setup-android@v3`).
 - Keep `lint.abortOnError false` (inherited from upstream) — lint is advisory.
 - The EXTENDED modules are pure Java and add no new dependencies.
+
+> **Upstream CI workflow:** the upstream `.github/workflows/android.yml` is preserved at
+> [`docs/ci/android-workflow.yml`](ci/android-workflow.yml) (moved out of `.github/workflows/`
+> because this fork's automation token lacks the `workflows` scope). Restore it to
+> `.github/workflows/` once workflow pushes are enabled to get CI builds running.

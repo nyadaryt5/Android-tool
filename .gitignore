@@ -1,0 +1,37 @@
+# ---- Android / build artifacts (keep this repo free of build output) ----
+*.apk.bak
+*.ap_
+*.aab
+*.dex
+*.class
+bin/
+gen/
+out/
+build/
+.gradle/
+local.properties
+keystore.properties
+*.jks
+*.keystore
+
+# ---- Signing material: NEVER commit keys ----
+*.key
+*.pem
+release-key*
+
+# ---- Editors / IDEs ----
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# ---- OS junk ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Scratch / logs ----
+*.log
+tmp/
+.temp/

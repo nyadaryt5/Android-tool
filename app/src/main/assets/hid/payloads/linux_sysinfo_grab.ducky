@@ -1,0 +1,17 @@
+REM ============================================================
+REM  Linux host reconnaissance snapshot (authorized testing only)
+REM ============================================================
+REM  Opens a terminal on most Linux desktops (Super key opens the
+REM  activity overview / launcher) and dumps a one-screen summary
+REM  of the host: identity, network config, logged-in users and
+REM  sudo version. Pure enumeration — nothing is modified.
+
+DEFAULTDELAY 60
+
+GUI
+DELAY 800
+STRING terminal
+DELAY 400
+ENTER
+DELAY 1500
+STRINGLN clear; echo "== STRYKER RECON =="; hostnamectl 2>/dev/null || uname -a; echo; ip -brief addr 2>/dev/null || ifconfig -a; echo; who; echo; last -n 5 2>/dev/null; echo; sudo -V | head -n1
